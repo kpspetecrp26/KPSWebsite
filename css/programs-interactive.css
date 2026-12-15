@@ -1,0 +1,203 @@
+/* ==========================================
+   PROGRAMME CATEGORY CARDS
+   Match the Achievements page card structure
+========================================== */
+
+.program-category-grid.card-grid.two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 100%;
+    margin: 0 0 34px;
+    gap: 22px;
+    align-items: stretch;
+}
+
+.program-category-card {
+    display: grid !important;
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 8px;
+    align-items: center;
+    min-width: 0;
+}
+
+.program-category-card > .icon {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.program-category-card > h3 {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+}
+
+.program-category-card > p {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.program-category-card > .program-category-btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-top: 5px;
+    width: auto;
+}
+
+/* Centre the fifth category card */
+.program-category-grid.card-grid.two > .program-category-card:last-child {
+    grid-column: 1 / -1;
+    width: calc((100% - 22px) / 2);
+    justify-self: center;
+}
+
+.program-panel[hidden] {
+    display: none !important;
+}
+
+/* ==========================================
+   PROGRAMME DETAILS CONTAINER & CARDS
+========================================== */
+
+.program-details-wrap {
+    background: #f8fafc;
+    border: 1px solid #e1e7ed;
+    border-radius: 18px;
+    padding: 32px;
+    margin-top: 28px;
+    box-shadow: 0 4px 18px rgba(5, 35, 75, 0.04);
+}
+
+/* Two-column layout for all programme content */
+.program-info-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* Single programme occupies full width */
+.program-info-list > :only-child {
+    grid-column: 1 / -1;
+}
+
+/* Centre the last card when the total number of cards is odd */
+.program-info-list > .simple-program-card:last-child:nth-child(odd):not(:only-child) {
+    grid-column: 1 / -1;
+    width: calc((100% - 22px) / 2);
+    justify-self: center;
+}
+
+/* Programme card */
+.simple-program-card {
+    background: #ffffff;
+    border: 1px solid #e2e6ea;
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin: 0;
+    min-width: 0;
+}
+
+/* Programme title */
+.simple-program-card h3,
+.program-info-card h3 {
+    color: #12345a;
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin: 0 0 18px;
+    text-align: left;
+}
+
+/* Image and description alignment */
+.simple-program-content {
+    display: grid;
+    grid-template-columns: minmax(200px, 25%) minmax(0, 1fr);
+    align-items: center;
+    gap: 28px;
+}
+
+/* Programme image */
+.simple-program-content img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 9px;
+}
+
+/* Programme description */
+.simple-program-content p {
+    color: #596675;
+    font-size: 15px;
+    line-height: 1.85;
+    margin: 0;
+}
+
+/* Justify text inside all programme information cards */
+.simple-program-card p,
+.program-info-card p {
+    text-align: justify;
+    text-justify: inter-word;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 900px) {
+    .program-details-wrap {
+        padding: 24px;
+    }
+
+    .program-info-list {
+        grid-template-columns: 1fr;
+    }
+
+    .program-info-list > .simple-program-card:last-child:nth-child(odd):not(:only-child) {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .simple-program-content {
+        grid-template-columns: minmax(220px, 35%) minmax(0, 1fr);
+        gap: 20px;
+    }
+}
+
+@media (max-width: 700px) {
+    .program-category-grid.card-grid.two {
+        grid-template-columns: 1fr;
+        max-width: 100%;
+    }
+
+    .program-category-grid.card-grid.two > .program-category-card:last-child {
+        grid-column: auto;
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .program-details-wrap {
+        padding: 16px;
+    }
+
+    .simple-program-card {
+        padding: 18px;
+    }
+
+    .simple-program-card h3 {
+        font-size: 18px;
+        margin-bottom: 14px;
+    }
+
+    .simple-program-content {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .simple-program-content img {
+        aspect-ratio: 16 / 9;
+    }
+}

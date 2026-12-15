@@ -1,0 +1,3407 @@
+/* =====================================================
+   GLOBAL VARIABLES & RESET
+===================================================== */
+
+:root {
+    --green: #075B91;
+    --dark: #05234B;
+    --white: #fff;
+    --pale: #EAF2F7;
+    --ink: #263746;
+    --muted: #687D8B;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font-family: "Roboto", "Noto Sans Kannada", sans-serif;
+    line-height: 1.7;
+}
+
+/* Form controls use the same global website font */
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* =====================================================
+   SITE HEADER & NAVIGATION
+===================================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    box-shadow: 0 3px 18px #061F351C;
+}
+
+.header-main {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--dark);
+}
+
+.brand img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+}
+
+.brand span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+}
+
+.brand strong {
+    font-size: 1.12rem;
+    font-weight: 800;
+}
+
+.brand small {
+    font-size: .82rem;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.header-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.language-switch {
+    display: flex;
+    gap: 3px;
+    padding: 4px;
+    background: var(--pale);
+    border-radius: 30px;
+}
+
+.lang-btn {
+    border: 0;
+    background: transparent;
+    color: var(--dark);
+    padding: 7px 13px;
+    border-radius: 24px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.lang-btn.active {
+    background: var(--green);
+    color: #fff;
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    border-radius: 8px;
+    background: var(--green);
+    color: #fff;
+    padding: 7px 12px;
+    font-size: 1.2rem;
+}
+
+.main-nav {
+    background: var(--dark);
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.nav-inner a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 22px 20px 18px;
+    font-size: .95rem;
+    font-weight: 700;
+    border: 0;
+    border-radius: 14px 14px 0 0;
+    background: transparent;
+    transition: background-color .25s ease, color .25s ease;
+}
+
+.nav-inner a:hover,
+.nav-inner a.active {
+    color: #fff;
+    background: #6598B1;
+}
+
+.nav-inner a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+}
+
+/* =====================================================
+   HERO SECTION & 60 YEARS ANNIVERSARY BADGE
+===================================================== */
+
+.hero {
+    min-height: calc(100vh - 132px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: url('../assets/school-building.jpg') center 48%/cover no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(3, 29, 67, 0.65) 0%,
+        rgba(6, 74, 120, 0.35) 48%,
+        rgba(6, 74, 120, 0.10) 100%
+    );
+}
+
+.hero-panel {
+    position: relative;
+    margin-left: max(calc((100vw - 1120px)/2), 5vw);
+    width: min(610px, 88%);
+    padding: 42px 44px;
+    color: #fff;
+    background: #05234BD9;
+    border-radius: 8px 48px 8px 48px;
+    box-shadow: 0 18px 48px #001c;
+}
+
+.eyebrow,
+.kicker {
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    color: var(--green);
+    margin: 0 0 10px;
+}
+
+.hero .eyebrow {
+    color: #D8EAF4;
+}
+
+.hero h1 {
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 0 0 10px;
+}
+
+.hero h2 {
+    font-size: clamp(1.2rem, 2.4vw, 1.7rem);
+    font-weight: 500;
+}
+
+.tagline {
+    font-size: 1.15rem;
+    margin: 23px 0 14px;
+}
+
+.button {
+    display: inline-block;
+    padding: 10px 21px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.button-light {
+    background: #fff;
+    color: var(--dark);
+}
+
+/* 60 Years Anniversary Badge (Top-Left) */
+.hero-anniversary-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    width: 185px;
+    z-index: 3;
+    animation:
+        anniversaryEntrance 1.5s ease-out both,
+        anniversaryFloat 3s ease-in-out 0.9s infinite;
+}
+
+.hero-anniversary-badge img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+    animation: anniversaryGlow 2.8s ease-in-out 0.9s infinite;
+}
+
+@keyframes anniversaryEntrance {
+    from {
+        opacity: 0;
+        scale: 0.75;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+@keyframes anniversaryFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -10px;
+    }
+}
+
+@keyframes anniversaryGlow {
+    0%, 100% {
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
+    }
+    50% {
+        filter: drop-shadow(0 7px 22px rgba(255, 195, 50, 0.7));
+    }
+}
+
+/* =====================================================
+   COMMON SECTIONS, BANNERS & GRIDS
+===================================================== */
+
+.section {
+    padding-top: 65px;
+    padding-bottom: 65px;
+}
+
+.section h2 {
+    color: var(--dark);
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.section p {
+    color: #58685e;
+}
+
+.welcome {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.welcome-image,
+.feature-image {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 12px 32px #061F351C;
+    margin-top: 40px;
+}
+
+.text-link {
+    display: inline-block;
+    color: var(--green);
+    font-weight: 800;
+    text-decoration: none;
+    border-bottom: 2px solid #B7D0DF;
+    padding-bottom: 3px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-eyebrow {
+    color: #005B96;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: #011F4B;
+    font-size: 2rem;
+    font-weight: 800;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: #687D8B;
+    font-size: 1rem;
+}
+
+.card-grid {
+    display: grid;
+    gap: 18px;
+}
+
+.card-grid.four {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.card-grid.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.card-grid.two {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    gap: 22px;
+    align-items: stretch;
+}
+
+.card-grid.one {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.info-card,
+.profile-card {
+    display: block;
+    background: #fff;
+    border: 1px solid #DFEAF0;
+    border-radius: 16px;
+    padding: 24px;
+    text-decoration: none;
+    color: var(--ink);
+    box-shadow: 0 6px 22px #061F350A;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.info-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px #061F3518;
+}
+
+.info-card h3,
+.profile-card h3 {
+    color: var(--dark);
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin: 10px 0 6px;
+    overflow-wrap: break-word;
+}
+
+.info-card p,
+.profile-card p {
+    font-size: .92rem;
+    margin: 0;
+    color: var(--muted);
+}
+
+.icon {
+    font-size: 2rem;
+    color: var(--green);
+}
+
+.tinted {
+    background: var(--pale);
+}
+
+.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 45px;
+    align-items: start;
+}
+
+.notice-preview {
+    background: #fff;
+    border-left: 5px solid var(--green);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #061F350D;
+}
+
+.notice-label,
+.notice-tag {
+    display: inline-block;
+    background: var(--pale);
+    color: var(--dark);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: .72rem;
+    font-weight: 800;
+}
+
+.notice-preview h3 {
+    color: var(--dark);
+    margin: 12px 0 5px;
+}
+
+.page-banner {
+    background: linear-gradient(110deg, var(--dark), var(--green));
+    color: #fff;
+    text-align: center;
+    padding: 62px 20px;
+}
+
+.page-banner .kicker {
+    color: #D8EAF4;
+}
+
+.page-banner h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.page-banner p:last-child {
+    margin: 0;
+    color: #e2eee5;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: .88rem;
+}
+
+/* =====================================================
+   ABOUT US PAGE
+===================================================== */
+
+.about-content > div:first-child p,
+.about-content > div:first-child li {
+    text-align: justify;
+    text-align-last: auto;
+    line-height: 1.8;
+}
+
+.about-content .school-goals-list li {
+    margin-bottom: 12px;
+}
+
+/* =====================================================
+   SCHOOL LEADERSHIP, STAFF & GALLERY DIVIDERS
+===================================================== */
+
+.leadership-section {
+    padding: 65px 0 75px;
+    background: #F4F8FB;
+}
+
+.leadership-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 340px));
+    justify-content: center;
+    column-gap: clamp(25px, 6vw, 80px);
+    row-gap: 30px;
+}
+
+.leadership-card {
+    position: relative;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid #DCE8F0;
+    border-radius: 18px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow:
+        0 4px 12px rgba(1, 31, 75, 0.03),
+        0 12px 30px rgba(1, 31, 75, 0.07);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
+}
+
+.leadership-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 25%;
+    width: 50%;
+    height: 3px;
+    background: linear-gradient(90deg, #B3CDE0, #005B96, #B3CDE0);
+    border-radius: 0 0 5px 5px;
+}
+
+.leadership-card:hover {
+    transform: translateY(-5px);
+    border-color: #B3CDE0;
+    box-shadow:
+        0 8px 18px rgba(1, 31, 75, 0.06),
+        0 18px 38px rgba(1, 31, 75, 0.11);
+}
+
+.leader-photo {
+    width: 165px;
+    height: 165px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #EAF2F7;
+    border: 5px solid #EAF2F7;
+}
+
+.leader-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.leader-role {
+    display: block;
+    width: fit-content;
+    margin: 0 auto 20px;
+    text-align: center;
+    color: #005B96;
+    background: #EAF2F7;
+    padding: 8px 18px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.leader-info h3 {
+    color: #011F4B;
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin: 13px 0 6px;
+}
+
+.leader-info p {
+    color: #687D8B;
+    font-size: 1.05rem;
+    margin: 0;
+}
+
+.profile-card {
+    text-align: center;
+}
+
+.profile-placeholder {
+    height: 145px;
+    width: 145px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--pale);
+}
+
+.profile-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.teachers-divider {
+    grid-column: 1 / -1;
+    width: 85%;
+    height: 4px;
+    margin: 35px auto;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #002F57,
+        #245B7D,
+        #002F57,
+        transparent
+    );
+    border-radius: 20px;
+}
+
+.school-location {
+    display: block;
+}
+
+/* =====================================================
+   GALLERY & LIGHTBOX
+===================================================== */
+
+.gallery-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 25px;
+}
+
+.gallery-grid > .gallery-item,
+.gallery-grid > .gallery-placeholder {
+    flex: 0 0 calc((100% - 32px) / 3);
+    max-width: calc((100% - 32px) / 3);
+}
+
+.gallery-item,
+.gallery-placeholder {
+    border: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--pale);
+    min-height: 190px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark);
+    font-weight: 700;
+}
+
+.gallery-item {
+    padding: 0;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.gallery-item span {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 10px;
+    background: rgba(1, 31, 75, 0.88);
+    color: #fff;
+    text-align: left;
+}
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #001b;
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+}
+
+.lightbox.open {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: min(100%, 1000px);
+    max-height: 85vh;
+    border-radius: 12px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    font-size: 2.5rem;
+    cursor: pointer;
+}
+
+/* =====================================================
+   NOTICES
+===================================================== */
+
+.notice-list {
+    margin-top: 24px;
+}
+
+.notice-list article {
+    display: flex;
+    gap: 18px;
+    padding: 22px 0;
+    border-bottom: 1px solid #DFEAF0;
+}
+
+.notice-list h3 {
+    margin: 0;
+    color: var(--dark);
+    font-size: 1.12rem;
+}
+
+.notice-list p {
+    margin: 5px 0;
+    color: var(--muted);
+}
+
+/* =====================================================
+   CONTACT PAGE LAYOUT & MAP
+===================================================== */
+
+.contact-page {
+    padding-top: 65px;
+    padding-bottom: 70px;
+}
+
+.contact-top-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 30px;
+    align-items: stretch;
+}
+
+.contact-info-card,
+.social-section {
+    background: #FFFFFF;
+    border: 1px solid #DFEAF0;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 8px 25px rgba(5, 35, 75, 0.06);
+}
+
+.contact-info-card h2,
+.social-section h2,
+.location-heading h2 {
+    color: var(--dark);
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    font-weight: 800;
+    margin: 0 0 22px;
+}
+
+.contact-detail {
+    margin-bottom: 20px;
+}
+
+.contact-detail:last-child {
+    margin-bottom: 0;
+}
+
+.contact-detail strong {
+    display: block;
+    color: var(--dark);
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.contact-detail p {
+    margin: 0;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.contact-detail a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.contact-detail a:hover {
+    color: var(--green);
+    text-decoration: underline;
+}
+
+.social-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+.social-section h2 {
+    margin-bottom: 14px;
+}
+
+.social-intro {
+    color: var(--muted);
+    margin: 0 0 24px;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.social-links a {
+    width: 60px;
+    height: 60px;
+    flex: 0 0 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    background: #EAF2F7;
+    color: #005B96;
+    text-decoration: none;
+    box-sizing: border-box;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.social-links a i {
+    display: block;
+    font-size: 29px;
+    line-height: 1;
+    font-style: normal;
+    transform: translate(0, 0);
+}
+
+.social-links a:nth-child(1) i,
+.social-links a:nth-child(3) i {
+    transform: translate(0, 1px);
+}
+
+.social-links a:nth-child(2) i,
+.social-links a:nth-child(4) i {
+    transform: translate(0, 0);
+}
+
+.social-links a:hover {
+    background: #005B96;
+    color: #FFFFFF;
+    transform: translateY(-4px);
+}
+
+.location-section {
+    margin-top: 55px;
+}
+
+.location-heading {
+    margin-bottom: 20px;
+}
+
+.location-heading h2 {
+    margin-bottom: 8px;
+}
+
+.location-heading p {
+    color: var(--muted);
+    margin: 0;
+}
+
+.map-placeholder {
+    min-height: 240px;
+    background: var(--pale);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    color: var(--dark);
+}
+
+.map-placeholder span {
+    font-size: 2.5rem;
+}
+
+.map-container {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #DFEAF0;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(5, 35, 75, 0.07);
+}
+
+.map-container iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: 390px;
+    border: 0;
+}
+
+/* =====================================================
+   ACHIEVEMENTS PAGE - CATEGORY CARDS & BUTTONS
+===================================================== */
+
+.card-grid.two > .info-card {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 8px;
+    align-items: center;
+}
+
+.card-grid.two > .info-card > .icon {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 1.6rem;
+    line-height: 1;
+}
+
+.card-grid.two > .info-card > h3 {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+}
+
+.card-grid.two > .info-card > p {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.academic-toggle-btn {
+    padding: 9px 17px;
+    background: #005B96;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: .88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.card-grid.two > .info-card > .academic-toggle-btn {
+    grid-column: 1 / -1;
+    justify-self: start;
+    width: auto;
+    min-width: max-content;
+    max-width: 100%;
+    white-space: nowrap;
+    margin-top: 5px;
+}
+
+.academic-toggle-btn::after {
+    content: none !important;
+    display: none !important;
+}
+
+.academic-toggle-btn:hover {
+    background: #011F4B;
+    transform: translateY(-2px);
+}
+
+.academic-toggle-btn:focus-visible {
+    outline: 3px solid #78a9c2;
+    outline-offset: 3px;
+}
+
+/* =====================================================
+   ACHIEVEMENTS EXPANDED SECTIONS & GRID ALIGNMENT
+===================================================== */
+
+.academic-students-section {
+    margin-top: 30px;
+    padding: 28px;
+    border: 1px solid #dce7ef;
+    border-radius: 14px;
+    background: #f8fbfd;
+    animation: academicReveal .3s ease;
+}
+
+.academic-students-section[hidden] {
+    display: none !important;
+}
+
+.academic-students-heading {
+    margin-bottom: 22px;
+}
+
+.academic-students-heading h3 {
+    color: #011F4B;
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 0 0 8px;
+}
+
+.academic-students-heading p {
+    color: #64748b;
+    font-size: .95rem;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.academic-students-grid,
+.cocurricular-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.achievement-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 24px;
+}
+
+/* Centre the last card when the total is odd */
+.achievement-card-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    width: calc(50% - 12px);
+    justify-self: center;
+}
+
+@keyframes academicReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   ACADEMIC STUDENT CARD
+===================================================== */
+
+.academic-student-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 95px minmax(0, 1fr) 88px;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    min-height: 205px;
+    padding: 16px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at top right, #eaf5ff 0%, transparent 45%),
+        linear-gradient(120deg, #ffffff, #f7fbff);
+    border: 2px solid #8cc4ff;
+    border-radius: 18px;
+    box-shadow:
+        0 5px 15px rgba(12, 66, 130, 0.12),
+        inset 0 0 15px rgba(65, 153, 235, 0.08);
+}
+
+.academic-student-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 125px;
+    height: 8px;
+    background: linear-gradient(90deg, #073b91, #168fe9, #f4b72d);
+    border-radius: 0 0 10px 0;
+}
+
+.academic-student-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100px;
+    height: 6px;
+    background: linear-gradient(90deg, #f4b72d, #168fe9, #073b91);
+    border-radius: 10px 0 0 0;
+}
+
+.academic-student-card .student-photo {
+    width: 95px;
+    height: 140px;
+    padding: 4px;
+    justify-self: center;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #fff;
+    border: 3px solid #e9ae27;
+    border-radius: 14px;
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.09);
+}
+
+.academic-student-card .student-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+}
+
+.academic-student-card .student-info {
+    width: 100%;
+    min-width: 0;
+    padding: 0 12px;
+    box-sizing: border-box;
+    border-left: 2px solid #c4e0fb;
+    border-right: 2px solid #c4e0fb;
+}
+
+.academic-student-card .student-info h4 {
+    margin: 0 0 8px;
+    padding: 9px 11px;
+    background: linear-gradient(90deg, #dceeff, #f6fbff);
+    border-radius: 9px;
+    color: #092f70;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: 0.2px;
+    overflow-wrap: anywhere;
+}
+
+.academic-student-card .student-detail {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 4px 2px;
+    box-sizing: border-box;
+    border-bottom: 1px solid #dceafa;
+}
+
+.academic-student-card .student-detail:last-child {
+    border-bottom: none;
+}
+
+.academic-student-card .detail-icon {
+    display: flex;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #e9f5ff, #d5eaff);
+    color: #0754a9;
+    box-sizing: border-box;
+}
+
+.academic-student-card .detail-icon i {
+    display: inline-block;
+    font-size: 19px;
+    line-height: 1;
+    color: #0754a9;
+}
+
+.academic-student-card .detail-text {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    color: #102f65;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.academic-student-card .topper-highlight {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 2px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.topper-star {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 30px;
+    line-height: 1.2;
+    filter: drop-shadow(0 2px 2px rgba(160, 110, 10, 0.2));
+}
+
+.topper-title {
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+    padding: 9px 3px 3px;
+    box-sizing: border-box;
+    background: linear-gradient(90deg, #063b91, #0759b5, #063b91);
+    color: #ffcf4a;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    border-radius: 6px 6px 0 0;
+    text-align: center;
+}
+
+.topper-main {
+    display: block;
+    width: 100%;
+    margin-top: 0;
+    padding: 3px 3px 9px;
+    box-sizing: border-box;
+    background: linear-gradient(90deg, #063b91, #0759b5, #063b91);
+    color: #ffcf4a;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    border-radius: 0 0 6px 6px;
+    text-align: center;
+    box-shadow: 0 3px 7px rgba(0, 40, 100, 0.22);
+}
+
+.topper-prize {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    margin-top: 9px;
+    padding: 7px 5px;
+    box-sizing: border-box;
+    border: 2px solid #e9ad25;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #fff1c6, #fff9e8);
+    color: #173c75;
+    font-size: 9px;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.topper-prize span {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+/* Kannada font adjustments for Academic Student Cards */
+body.lang-kn .topper-prize {
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+body.lang-kn .academic-student-card .student-info h4 {
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+body.lang-kn .academic-student-card .detail-text {
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+body.lang-kn .academic-student-card .topper-title,
+body.lang-kn .academic-student-card .topper-main {
+    font-weight: 700;
+}
+
+/* =====================================================
+   SPORTS, CO-CURRICULAR & AWARDS CARDS
+   (Matched to Academic Card Dimensions)
+===================================================== */
+
+.cocurricular-card {
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #dce7ef;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.cocurricular-icon {
+    display: inline-block;
+    margin-bottom: 10px;
+    font-size: 25px;
+}
+
+.cocurricular-card h4 {
+    margin: 0 0 9px;
+    color: #011f4b;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.cocurricular-card p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.yoga-achievement-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 125px minmax(0, 1fr) 88px;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 205px;
+    padding: 16px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at top right, #eaf5ff 0%, transparent 45%),
+        linear-gradient(120deg, #ffffff, #f7fbff);
+    border: 2px solid #8cc4ff;
+    border-radius: 17px;
+    box-shadow:
+        0 5px 15px rgba(12, 66, 130, 0.12),
+        inset 0 0 15px rgba(65, 153, 235, 0.08);
+}
+
+.yoga-achievement-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 150px;
+    height: 8px;
+    background: linear-gradient(90deg, #073b91, #168fe9, #f4b72d);
+    border-radius: 0 0 10px 0;
+}
+
+.yoga-achievement-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 125px;
+    height: 7px;
+    background: linear-gradient(90deg, #f4b72d, #168fe9, #073b91);
+    border-radius: 10px 0 0 0;
+}
+
+.yoga-photo {
+    width: 125px;
+    height: 155px;
+    margin: 0;
+    padding: 4px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: #fff;
+    border: 3px solid #e9ae27;
+    border-radius: 14px;
+    box-shadow: 0 3px 9px rgba(0, 0, 0, 0.08);
+}
+
+.yoga-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+}
+
+.yoga-student-info {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    min-width: 0;
+    height: 100%;
+    padding: 0 12px;
+    border-left: 2px solid #c4e0fb;
+    border-right: 2px solid #c4e0fb;
+}
+
+.yoga-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 36px;
+    margin-bottom: 8px;
+    padding: 5px 10px;
+    box-sizing: border-box;
+    background: linear-gradient(90deg, #063b91, #0759b5, #063b91);
+    border: 1px solid #e9ae27;
+    border-radius: 30px;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 0;
+    text-align: center;
+    box-shadow: 0 3px 8px rgba(0, 40, 100, 0.18);
+}
+
+.yoga-name-box {
+    width: 100%;
+    padding: 9px 11px;
+    box-sizing: border-box;
+    background: linear-gradient(90deg, #dceeff, #f6fbff);
+    border-radius: 10px;
+}
+
+.yoga-name-box h3 {
+    margin: 0;
+    color: #092f70;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.yoga-name-divider {
+    width: 100%;
+    height: 2px;
+    margin: 8px 0;
+    background: linear-gradient(90deg, #c4e0fb, #168fe9, #c4e0fb);
+}
+
+.yoga-class {
+    color: #173c75;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.yoga-achievement-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    padding: 8px 2px;
+    text-align: center;
+}
+
+.yoga-trophy {
+    margin-bottom: 5px;
+    color: #e9aa20;
+    font-size: 30px;
+    line-height: 1;
+    filter: drop-shadow(0 2px 3px rgba(160, 110, 10, 0.2));
+}
+
+.yoga-trophy i {
+    color: #e9aa20;
+}
+
+.yoga-position {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 40px;
+    padding: 6px 3px;
+    box-sizing: border-box;
+    background: linear-gradient(90deg, #063b91, #0759b5, #063b91);
+    border-radius: 7px;
+    color: #ffcf4a;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    box-shadow: 0 3px 7px rgba(0, 40, 100, 0.22);
+}
+
+.yoga-level,
+.yoga-year {
+    margin-top: 6px;
+    color: #092f70;
+    font-size: 12px;
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
+}
+
+/* Kannada font adjustments for Sports/Co-curricular/Awards cards */
+body.lang-kn .yoga-achievement-card {
+    letter-spacing: 0;
+}
+
+body.lang-kn .yoga-achievement-card .yoga-heading,
+body.lang-kn .yoga-achievement-card .yoga-name-box h3,
+body.lang-kn .yoga-achievement-card .yoga-position {
+    font-weight: 800;
+}
+
+body.lang-kn .yoga-achievement-card .yoga-class {
+    font-weight: 600;
+}
+
+body.lang-kn .yoga-achievement-card .yoga-level,
+body.lang-kn .yoga-achievement-card .yoga-year {
+    font-weight: 700;
+}
+
+/* Teachers' Award Card - Landscape Photo */
+.teachers-award-card {
+    grid-template-columns: 220px minmax(0, 1fr) 100px;
+    gap: 14px;
+}
+
+.teachers-award-card .yoga-photo {
+    width: 220px;
+    height: 124px;
+    margin: 0;
+}
+
+.teachers-award-card .yoga-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer {
+    background: var(--dark);
+    color: #fff;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 35px;
+    padding-top: 36px;
+    padding-bottom: 30px;
+}
+
+.footer-school {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.footer-school img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 50%;
+    padding: 3px;
+}
+
+.footer-school strong {
+    font-size: 1.05rem;
+}
+
+.footer-school p,
+.footer-contact p {
+    margin: 4px 0;
+    color: #D8E7F0;
+    font-size: .88rem;
+}
+
+.footer-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+}
+
+.footer-links strong {
+    grid-column: 1 / -1;
+}
+
+.footer-links a,
+.footer-bottom a {
+    color: #E4EEF4;
+    text-decoration: none;
+    font-size: .85rem;
+}
+
+.footer-bottom {
+    border-top: 1px solid #ffffff2b;
+    padding: 13px max(calc((100vw - 1120px)/2), 20px);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #D8E7F0;
+    font-size: .8rem;
+}
+
+
+/* =====================================================
+   GUEST TEACHER GRID - BASE / DESKTOP
+===================================================== */
+
+/* DESKTOP: 3 cards + 2 centred cards */
+.card-grid.three.guest-teacher-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card-grid.three.guest-teacher-grid > .profile-card {
+    grid-column: span 2;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Centre cards 4 and 5 */
+.card-grid.three.guest-teacher-grid > .profile-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+
+.card-grid.three.guest-teacher-grid > .profile-card:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+
+
+/* =====================================================
+   REGULAR TEACHER GRID - BASE / DESKTOP
+===================================================== */
+
+/* DESKTOP: 3 cards per row */
+.card-grid.three.regular-teacher-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.card-grid.three.regular-teacher-grid > .profile-card {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* =====================================================
+   ALUMNI PAGE - BASE / DESKTOP
+===================================================== */
+
+.alumni-section {
+    padding-top: 60px;
+    padding-bottom: 70px;
+}
+
+.alumni-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.alumni-grid > .alumni-card {
+    grid-column: span 2;
+}
+
+
+/* =====================================================
+   PROGRAMS PAGE - SPECIAL ACHIEVEMENT CARDS
+===================================================== */
+
+.quiz-program-card {
+    display: grid;
+    grid-template-columns: 34% minmax(0, 1fr);
+    width: 100%;
+    height: auto;
+    overflow: hidden;
+    align-items: stretch;
+}
+
+/* LEFT: PHOTOGRAPH */
+.quiz-program-card .yoga-photo {
+    width: 100%;
+    height: 190px;
+    aspect-ratio: unset;
+    overflow: hidden;
+    align-self: center;
+}
+
+.quiz-program-card .yoga-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* RIGHT: PROGRAM DETAILS */
+.quiz-program-card .yoga-student-info {
+    width: 100%;
+    min-width: 0;
+    padding: 18px 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: left;
+}
+
+/* QUIZ PROGRAM HEADING */
+.quiz-program-card .yoga-heading {
+    width: 100%;
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+/* ANTA HEELI */
+.quiz-program-card .yoga-program-name {
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-align: left;
+    margin: 0 0 12px;
+}
+
+/* PARTICIPANTS */
+.quiz-program-card .yoga-name-box {
+    width: 100%;
+    text-align: left;
+}
+
+.quiz-program-card .yoga-name-box h3 {
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.quiz-program-card .yoga-name-divider {
+    width: 100%;
+    height: 2px;
+    margin: 8px 0;
+}
+
+.quiz-program-card .yoga-class {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.story-poetry-card {
+    display: grid;
+    grid-template-columns: 26% minmax(0, 1fr);
+    align-items: center;
+    width: 100%;
+}
+
+/* Photograph */
+.story-poetry-card .yoga-photo {
+    width: 100%;
+    height: 190px;
+    overflow: hidden;
+}
+
+.story-poetry-card .yoga-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Student Details */
+.story-poetry-card .yoga-student-info {
+    width: 100%;
+    min-width: 0;
+    padding: 18px 22px;
+}
+
+.story-poetry-card .yoga-heading {
+    text-align: center;
+    margin-bottom: 18px;
+}
+
+.story-poetry-card .yoga-name-box {
+    width: 100%;
+}
+
+.story-poetry-card .yoga-name-divider {
+    width: 100%;
+    margin: 10px 0;
+}
+
+.story-poetry-card .yoga-position {
+    margin: 6px 0;
+}
+
+.story-poetry-card .yoga-level {
+    margin-bottom: 8px;
+}
+
+
+/* =====================================================
+   SDMC POPUP & LEADERSHIP MESSAGE POPUPS
+===================================================== */
+
+.sdmc-launch-section {
+    position: relative;
+    clear: both;
+    width: 100%;
+    margin-top: 25px;
+    padding: 10px 20px 65px;
+    display: flex;
+    justify-content: center;
+    z-index: 1;
+}
+
+.sdmc-open-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 14px 26px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--dark);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(5, 35, 75, .14);
+    transition: background .2s ease, transform .2s ease;
+}
+
+.sdmc-open-button:hover {
+    background: var(--green);
+    transform: translateY(-2px);
+}
+
+.sdmc-open-button:focus-visible,
+.sdmc-close-button:focus-visible {
+    outline: 3px solid #78a9c2;
+    outline-offset: 3px;
+}
+
+/* Popup overlay */
+
+.sdmc-modal[hidden] {
+    display: none !important;
+}
+
+.sdmc-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(3, 20, 42, .72);
+    backdrop-filter: blur(3px);
+}
+
+/* Popup panel */
+
+.sdmc-modal-panel {
+    position: relative;
+    width: min(100%, 1080px);
+    max-height: min(88vh, 900px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 42px 38px;
+    border: 1px solid #dce8f0;
+    border-radius: 18px;
+    background: #f7fafc;
+    box-shadow: 0 22px 70px rgba(0, 0, 0, .28);
+}
+
+/* Close button */
+
+.sdmc-close-button {
+    position: sticky;
+    top: 0;
+    float: right;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    margin: -20px -16px 0 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--dark);
+    color: #fff;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+/* Popup heading */
+
+.sdmc-modal-heading {
+    clear: both;
+    text-align: center;
+    margin: 0 auto 30px;
+    max-width: 700px;
+}
+
+.sdmc-eyebrow {
+    margin: 0 0 8px;
+    color: var(--green);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.sdmc-modal-heading h2 {
+    margin: 0 0 8px;
+    color: var(--dark);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+}
+
+.sdmc-intro {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* Desktop - 5 cards per row */
+
+.sdmc-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.sdmc-card {
+    min-width: 0;
+    padding: 20px 12px;
+    border: 1px solid #dce8f0;
+    border-radius: 14px;
+    background: #fff;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(5, 35, 75, .06);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.sdmc-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(5, 35, 75, .11);
+}
+
+/* Placeholder photo */
+
+.sdmc-photo-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 124px;
+    height: 124px;
+    margin: 0 auto 16px;
+    border: 5px solid #eaf2f7;
+    border-radius: 50%;
+    background: #eaf2f7;
+    color: #075b91;
+}
+
+.sdmc-photo-placeholder span {
+    font-size: 3.2rem;
+    line-height: 1;
+}
+
+/* Member name and designation */
+
+.sdmc-card h3 {
+    margin: 0 0 6px;
+    color: var(--dark);
+    font-size: 1.08rem;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.sdmc-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+/* Prevent background scrolling */
+
+body.sdmc-modal-open {
+    overflow: hidden;
+}
+
+/* Leadership message buttons */
+.leadership-message-button {
+    margin-top: 12px;
+    padding: 11px 18px;
+    font-size: 14px;
+}
+
+/* Leadership message content */
+.leadership-message-content {
+    padding: 15px 5px;
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.leadership-message-content p {
+    margin-bottom: 15px;
+}
+
+/* Head Mistress name and writing icon */
+.headmistress-writing-icon {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    display: inline-block;
+    transform: translateY(-3px);
+}
+
+.leadership-message-author {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.leadership-message-author h3 {
+    margin: 0;
+    color: var(--dark);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+/* SDMC Member Photographs */
+.sdmc-photo {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--pale);
+}
+
+.sdmc-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+/* =====================================================
+   ABOUT PAGE - BASE STYLES
+===================================================== */
+
+.about-image-column {
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* Space between images */
+}
+
+.about-image-column .feature-image {
+    width: 100%;
+    height: 400px; /* Increased image height */
+    object-fit: cover;
+}
+
+/* Reduce gap between About section and SDMC button */
+.about-content {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+}
+
+
+/* =====================================================
+   STAFF & GALLERY SECTION HEADINGS
+===================================================== */
+
+/* Keep the main section headings centred on their respective pages. */
+.section > h2[data-en="Our Teaching Staff"],
+.section > h2[data-en="Our Support Staff"],
+.section > h2[data-en="Our School Gallery"] {
+    text-align: center;
+}
+
+
+.nav-inner::-webkit-scrollbar {
+    display: none;
+}
+
+/* =====================================================
+   RESPONSIVE LAYOUTS
+   General breakpoints followed by page-specific overrides
+===================================================== */
+
+/* =====================================================
+   RESPONSIVE MEDIA QUERIES (ORDERED LARGEST TO SMALLEST)
+===================================================== */
+
+/* Medium / Tablet Large (<= 1100px) */
+@media (max-width: 1100px) {
+    .academic-students-section {
+        padding: 20px;
+    }
+
+    .academic-student-card {
+        grid-template-columns: 82px minmax(0, 1fr) 78px;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .academic-student-card .student-photo {
+        width: 82px;
+        height: 120px;
+    }
+
+    .academic-student-card .student-info {
+        padding: 0 8px;
+    }
+
+    .academic-student-card .student-info h4 {
+        font-size: 15px;
+        padding: 8px;
+    }
+
+    .academic-student-card .student-detail {
+        gap: 7px;
+        min-height: 40px;
+    }
+
+    .academic-student-card .detail-icon {
+        flex-basis: 31px;
+        width: 31px;
+        height: 31px;
+        min-width: 31px;
+        border-radius: 11px;
+    }
+
+    .academic-student-card .detail-icon i {
+        font-size: 16px;
+    }
+
+    .academic-student-card .detail-text {
+        font-size: 12px;
+    }
+
+    .topper-star {
+        font-size: 26px;
+    }
+
+    .topper-title {
+        font-size: 11px;
+    }
+
+    .topper-main {
+        font-size: 13px;
+    }
+
+    .topper-prize {
+        font-size: 8px;
+    }
+
+    .yoga-achievement-card {
+        grid-template-columns: 82px minmax(0, 1fr) 78px;
+        gap: 8px;
+        padding: 12px;
+    }
+
+    .yoga-photo {
+        width: 82px;
+        height: 120px;
+    }
+
+    .yoga-student-info {
+        padding: 0 8px;
+    }
+
+    .yoga-heading,
+    .yoga-name-box h3 {
+        font-size: 15px;
+    }
+
+    .yoga-class {
+        font-size: 12px;
+    }
+
+    .yoga-trophy {
+        font-size: 26px;
+    }
+
+    .yoga-position {
+        font-size: 13px;
+    }
+
+    .yoga-level,
+    .yoga-year {
+        font-size: 11px;
+    }
+
+    .teachers-award-card {
+        grid-template-columns: 170px minmax(0, 1fr) 85px;
+    }
+
+    .teachers-award-card .yoga-photo {
+        width: 170px;
+        height: 96px;
+    }
+
+    /* Achievement results - single column on tablets */
+    .academic-students-grid,
+    .cocurricular-grid,
+    .achievement-card-grid {
+        grid-template-columns: 1fr;
+    	width: 100%;
+    	gap: 20px;
+    }
+
+    .achievement-card-grid > :last-child:nth-child(odd) {
+    	grid-column: auto;
+    	width: 100%;
+    }
+}
+
+/* Medium Navigation & Grid Breakpoint (<= 1000px) */
+@media (max-width: 1000px) {
+    .nav-inner {
+        justify-content: flex-start;
+    }
+
+    .nav-inner a {
+        padding: 12px 9px;
+        font-size: .8rem;
+    }
+
+    .card-grid.four {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-links {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Mobile Breakpoint (<= 700px) */
+@media (max-width: 800px) {
+    .site-header {
+        position: static;
+    }
+
+    .header-main {
+        min-height: 72px;
+    }
+
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand strong {
+        font-size: .95rem;
+    }
+
+    .brand small {
+        font-size: .72rem;
+    }
+
+    .lang-btn {
+        padding: 6px 9px;
+        font-size: .78rem;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .main-nav {
+        display: none;
+    }
+
+    .main-nav.open {
+        display: block;
+    }
+
+    .nav-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 6px;
+        padding-bottom: 8px;
+    }
+
+    .nav-inner a {
+        padding: 10px 14px;
+        border: 0;
+        border-radius: 8px;
+    }
+
+    .nav-inner a.active,
+    .nav-inner a:hover {
+        background: #6598B1;
+    }
+
+    .hero {
+        min-height: 610px;
+        background-position: 57% center;
+    }
+
+    .hero-panel {
+        margin: 0 auto;
+        padding: 28px 23px;
+        width: calc(100% - 34px);
+    }
+
+    .hero h1 {
+        font-size: 2.55rem;
+    }
+
+    .hero-anniversary-badge {
+        width: 115px;
+        top: 12px;
+        left: 12px;
+    }
+
+    .section {
+        padding-top: 43px;
+        padding-bottom: 43px;
+    }
+
+    .welcome,
+    .split {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .welcome-image,
+    .feature-image {
+        height: 240px;
+    }
+
+    .card-grid.four {
+    grid-template-columns: repeat(2, 1fr);
+    }
+
+.gallery-grid > .gallery-item,
+.gallery-grid > .gallery-placeholder {
+    flex-basis: calc((100% - 16px) / 2);
+    max-width: calc((100% - 16px) / 2);
+}
+
+    .card-grid.three:not(.guest-teacher-grid):not(.regular-teacher-grid) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card-grid.two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    	width: 100%;
+    	max-width: 100%;
+    	gap: 20px;
+    }
+
+    /* EXPANDED ACHIEVEMENT RESULTS - TABLET */
+    .academic-students-grid,
+    .cocurricular-grid,
+    .achievement-card-grid {
+    	grid-template-columns: 1fr;
+    	gap: 20px;
+    }
+
+    .page-banner {
+        padding: 48px 16px;
+    }
+
+    /* Contact page mobile */
+    .contact-page {
+        padding-top: 42px;
+        padding-bottom: 48px;
+    }
+
+    .contact-top-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .contact-info-card,
+    .social-section {
+        padding: 25px 22px;
+    }
+
+    .location-section {
+        margin-top: 38px;
+    }
+
+    .map-container iframe {
+        height: 300px;
+    }
+
+    /* Achievements mobile */
+    .academic-students-section {
+        padding: 15px;
+    }
+
+    .academic-students-grid,
+    .cocurricular-grid,
+    .achievement-card-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .achievement-card-grid > :last-child:nth-child(odd) {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .academic-student-card {
+        grid-template-columns: 90px minmax(0, 1fr) 85px;
+        gap: 10px;
+        padding: 12px;
+        min-height: 175px;
+    }
+
+    .academic-student-card .student-photo {
+        width: 90px;
+        height: 125px;
+    }
+
+    .academic-student-card .student-info {
+        padding: 0 8px;
+    }
+
+    .academic-student-card .student-info h4 {
+        font-size: 15px;
+    }
+
+    .academic-student-card .student-detail {
+        min-height: 39px;
+    }
+
+    .academic-student-card .detail-text {
+        font-size: 12px;
+    }
+
+    .academic-student-card .topper-highlight {
+        padding: 5px 2px;
+    }
+
+    .topper-star {
+        font-size: 25px;
+    }
+
+    .topper-title {
+        font-size: 11px;
+    }
+
+    .topper-main {
+        font-size: 13px;
+        padding: 7px 2px;
+    }
+
+    .topper-prize {
+        font-size: 8px;
+        padding: 6px 2px;
+    }
+
+    .yoga-achievement-card {
+        grid-template-columns: 90px minmax(0, 1fr) 85px;
+        gap: 10px;
+        padding: 12px;
+        min-height: 175px;
+    }
+
+    .yoga-photo {
+        width: 90px;
+        height: 125px;
+        max-width: none;
+    }
+
+    .yoga-student-info {
+        padding: 0 8px;
+        border-left: 2px solid #c4e0fb;
+        border-right: 2px solid #c4e0fb;
+    }
+
+    .yoga-heading,
+    .yoga-name-box h3 {
+        font-size: 15px;
+    }
+
+    .yoga-class {
+        font-size: 12px;
+    }
+
+    .yoga-trophy {
+        font-size: 25px;
+    }
+
+    .yoga-position {
+        font-size: 13px;
+    }
+
+    .yoga-level,
+    .yoga-year {
+        font-size: 11px;
+    }
+
+    .teachers-award-card {
+        grid-template-columns: 125px minmax(0, 1fr) 85px;
+    }
+
+    .teachers-award-card .yoga-photo {
+        width: 125px;
+        height: 70px;
+    }
+
+    /* Footer mobile */
+    .footer-main {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .footer-links {
+        grid-column: auto;
+    }
+
+    .footer-bottom {
+        padding: 13px 17px;
+        font-size: .72rem;
+    }
+}
+
+/* Small Tablet / Large Phone Leadership Breakpoint (<= 576px) */
+@media (max-width: 576px) {
+    .leadership-section {
+        padding: 45px 15px;
+    }
+
+    .leadership-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .section-heading h2 {
+        font-size: 1.65rem;
+    }
+
+    .card-grid.two {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Small Mobile Breakpoint (<= 420px) */
+@media (max-width: 420px) {
+    .card-grid.four,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card-grid.three:not(.guest-teacher-grid):not(.regular-teacher-grid) {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 2.15rem;
+    }
+
+    .contact-info-card,
+    .social-section {
+        padding: 22px 18px;
+    }
+
+    .map-container iframe {
+        height: 260px;
+    }
+
+    .academic-student-card {
+        grid-template-columns: 70px minmax(0, 1fr) 68px;
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .academic-student-card .student-photo {
+        width: 70px;
+        height: 105px;
+        padding: 3px;
+        border-width: 2px;
+    }
+
+    .academic-student-card .student-info {
+        padding: 0 5px;
+    }
+
+    .academic-student-card .student-info h4 {
+        font-size: 12px;
+        padding: 6px 5px;
+    }
+
+    .academic-student-card .student-detail {
+        gap: 5px;
+        min-height: 34px;
+    }
+
+    .academic-student-card .detail-icon {
+        flex-basis: 25px;
+        width: 25px;
+        height: 25px;
+        min-width: 25px;
+        border-radius: 8px;
+    }
+
+    .academic-student-card .detail-icon i {
+        font-size: 13px;
+    }
+
+    .academic-student-card .detail-text {
+        font-size: 9px;
+        line-height: 1.3;
+    }
+
+    .topper-star {
+        font-size: 21px;
+    }
+
+    .topper-title {
+        font-size: 9px;
+    }
+
+    .topper-main {
+        font-size: 11px;
+        padding: 6px 1px;
+    }
+
+    .topper-prize {
+        font-size: 7px;
+        padding: 5px 1px;
+    }
+
+    .yoga-achievement-card {
+        grid-template-columns: 70px minmax(0, 1fr) 68px;
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .yoga-photo {
+        width: 70px;
+        height: 105px;
+        padding: 3px;
+        border-width: 2px;
+    }
+
+    .yoga-student-info {
+        padding: 0 5px;
+    }
+
+    .yoga-heading {
+        font-size: 12px;
+        min-height: 30px;
+    }
+
+    .yoga-name-box {
+        padding: 6px 5px;
+    }
+
+    .yoga-name-box h3 {
+        font-size: 12px;
+    }
+
+    .yoga-class {
+        font-size: 10px;
+    }
+
+    .yoga-trophy {
+        font-size: 21px;
+    }
+
+    .yoga-position {
+        font-size: 10px;
+        min-height: 34px;
+    }
+
+    .yoga-level,
+    .yoga-year {
+        font-size: 9px;
+    }
+
+    .teachers-award-card {
+        grid-template-columns: 100px minmax(0, 1fr) 68px;
+        gap: 6px;
+    }
+
+    .teachers-award-card .yoga-photo {
+        width: 100px;
+        height: 56px;
+    }
+}
+
+/* Narrow Mobile Screens (<= 360px) */
+@media (max-width: 360px) {
+    .header-main {
+        min-height: 68px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 5px;
+        padding: 6px 8px;
+    }
+
+    .brand {
+        flex: 1;
+        min-width: 0;
+        gap: 5px;
+    }
+
+    .brand img {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+    }
+
+    .brand strong {
+        font-size: 0.75rem;
+        line-height: 1.2;
+    }
+
+    .brand small {
+        font-size: 0.62rem;
+        line-height: 1.2;
+        margin-top: 2px;
+    }
+
+    .header-controls {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .language-switch {
+        padding: 2px;
+        gap: 0;
+    }
+
+    .lang-btn {
+        padding: 5px 6px;
+        font-size: 0.65rem;
+    }
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 36px;
+        min-width: 34px;
+        padding: 0;
+        font-size: 1rem;
+        flex-shrink: 0;
+    }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .hero-anniversary-badge,
+    .hero-anniversary-badge img {
+        animation: none;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE: NAVIGATION
+===================================================== */
+
+@media (min-width: 1001px) {
+
+    .nav-inner {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: nowrap;
+        overflow: visible;
+        gap: 2px;
+    }
+
+    .nav-inner a {
+        flex: 0 0 auto;
+        padding: 22px 15px 18px;
+        font-size: 0.92rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+}
+
+
+/* Tablet navigation: use hamburger menu */
+@media (min-width: 701px) and (max-width: 1000px) {
+
+    .menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .main-nav {
+        display: none;
+    }
+
+    .main-nav.open {
+        display: block;
+    }
+
+    .nav-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        overflow: visible;
+        padding: 6px 0 8px;
+    }
+
+    .nav-inner a {
+        padding: 10px 14px;
+        border-radius: 8px;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE: TEACHER GRIDS
+===================================================== */
+
+/* TABLET: 2 cards per row */
+@media (min-width: 577px) and (max-width: 1100px) {
+
+    .card-grid.three.guest-teacher-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card-grid.three.guest-teacher-grid > .profile-card,
+    .card-grid.three.guest-teacher-grid > .profile-card:nth-child(4) {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    /* Centre the fifth card */
+    .card-grid.three.guest-teacher-grid > .profile-card:nth-child(5) {
+        grid-column: 1 / -1;
+        width: calc(50% - 9px);
+        justify-self: center;
+    }
+}
+
+/* MOBILE: 1 card per row */
+@media (max-width: 576px) {
+
+    .card-grid.three.guest-teacher-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card-grid.three.guest-teacher-grid > .profile-card,
+    .card-grid.three.guest-teacher-grid > .profile-card:nth-child(4),
+    .card-grid.three.guest-teacher-grid > .profile-card:nth-child(5) {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}
+
+/* TABLET: 2 cards per row */
+@media (min-width: 577px) and (max-width: 1100px) {
+
+    .card-grid.three.regular-teacher-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card-grid.three.regular-teacher-grid > .profile-card {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    /* Centre the ninth card */
+    .card-grid.three.regular-teacher-grid > .profile-card:nth-child(9) {
+        grid-column: 1 / -1;
+        width: calc(50% - 9px);
+        justify-self: center;
+    }
+}
+
+/* MOBILE: 1 card per row */
+@media (max-width: 576px) {
+
+    .card-grid.three.regular-teacher-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .card-grid.three.regular-teacher-grid > .profile-card {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE: ALUMNI GRID
+===================================================== */
+
+/* Desktop only - Centre incomplete last rows */
+@media (min-width: 1101px) {
+
+    .alumni-grid > .alumni-card:nth-child(3n + 1):last-child {
+        grid-column: 3 / span 2;
+    }
+
+    .alumni-grid > .alumni-card:nth-child(3n + 1):nth-last-child(2) {
+        grid-column: 2 / span 2;
+    }
+
+    .alumni-grid > .alumni-card:nth-child(3n + 2):last-child {
+        grid-column: 4 / span 2;
+    }
+
+}
+
+.alumni-card {
+    background: #fff;
+    border: 1px solid #DFEAF0;
+    border-radius: 18px;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 6px 22px #061F350A;
+    transition: transform .25s ease,
+                box-shadow .25s ease,
+                border-color .25s ease;
+}
+
+.alumni-card:hover {
+    transform: translateY(-5px);
+    border-color: #B3CDE0;
+    box-shadow: 0 12px 28px #061F3518;
+}
+
+.alumni-photo {
+    width: 155px;
+    height: 155px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #EAF2F7;
+    border: 5px solid #EAF2F7;
+}
+
+.alumni-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.alumni-card h3 {
+    color: #05234B;
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin: 10px 0 8px;
+}
+
+.alumni-designation {
+    color: #687D8B;
+    font-size: .95rem;
+    line-height: 1.6;
+    margin: 0 0 16px;
+}
+
+.alumni-batch {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 16px;
+    background: #EAF2F7;
+    color: #075B91;
+    border-radius: 25px;
+    font-size: .85rem;
+}
+
+.alumni-batch strong {
+    font-weight: 800;
+}
+
+/* TABLET: 2 cards per row */
+@media (min-width: 577px) and (max-width: 1100px) {
+
+    .alumni-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .alumni-grid > .alumni-card {
+        grid-column: auto;
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Centre the fifth card */
+    .alumni-grid > .alumni-card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        width: calc(50% - 10px);
+        justify-self: center;
+    }
+}
+
+
+/* MOBILE: 1 card per row */
+@media (max-width: 576px) {
+
+    .alumni-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .alumni-grid > .alumni-card {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .alumni-photo {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE: PROGRAMS SPECIAL CARDS
+===================================================== */
+
+/* TABLET */
+@media (max-width: 768px) {
+    .quiz-program-card {
+        grid-template-columns: 36% minmax(0, 1fr);
+    }
+
+    .quiz-program-card .yoga-photo {
+        height: 180px;
+    }
+
+    .quiz-program-card .yoga-student-info {
+        padding: 15px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+    .quiz-program-card {
+        grid-template-columns: 1fr;
+    }
+
+    .quiz-program-card .yoga-photo {
+        width: 100%;
+        height: 210px;
+    }
+
+    .quiz-program-card .yoga-student-info {
+        padding: 16px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .story-poetry-card {
+        grid-template-columns: 1fr;
+    }
+
+    .story-poetry-card .yoga-photo {
+        height: 210px;
+    }
+
+    .story-poetry-card .yoga-student-info {
+        padding: 16px;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE: SDMC POPUPS
+===================================================== */
+
+@media (max-width: 800px) {
+
+    .sdmc-modal-panel {
+        padding: 36px 24px;
+    }
+
+    .sdmc-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .sdmc-card,
+    .sdmc-card:nth-child(10),
+    .sdmc-card:nth-child(11) {
+        grid-column: auto;
+    }
+}
+
+/* MOBILE - 1 card per row */
+
+@media (max-width: 576px) {
+
+    .sdmc-launch-section {
+        margin-top: 0 !important;
+        padding: 0 16px 45px;
+    }
+
+    .sdmc-open-button {
+        width: 100%;
+        max-width: 340px;
+        padding: 13px 16px;
+    }
+
+    .sdmc-modal {
+        padding: 10px;
+    }
+
+    .sdmc-modal-panel {
+        max-height: 94vh;
+        padding: 30px 16px 22px;
+        border-radius: 14px;
+    }
+
+    .sdmc-close-button {
+        margin: -14px -5px 0 0;
+    }
+
+    .sdmc-modal-heading {
+        margin-bottom: 22px;
+        padding: 0 6px;
+    }
+
+    .sdmc-eyebrow {
+        font-size: .65rem;
+        letter-spacing: .8px;
+    }
+
+    .sdmc-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .sdmc-card {
+        padding: 20px 14px;
+    }
+
+    .sdmc-photo-placeholder {
+        width: 108px;
+        height: 108px;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE: GALLERY
+===================================================== */
+
+/* GALLERY - MOBILE: ONE IMAGE PER ROW */
+@media (max-width: 576px) {
+    .gallery-grid > .gallery-item,
+    .gallery-grid > .gallery-placeholder {
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE: ACHIEVEMENT CARDS
+===================================================== */
+
+
+/* TABLET: One achievement card per row */
+@media (min-width: 577px) and (max-width: 1100px) {
+
+    /* Outer results grid */
+    .academic-students-grid,
+    .cocurricular-grid,
+    .achievement-card-grid {
+        grid-template-columns: 1fr;
+        width: 100%;
+        gap: 20px;
+    }
+
+    .achievement-card-grid > :last-child:nth-child(odd) {
+        grid-column: auto;
+        width: 100%;
+        justify-self: stretch;
+    }
+
+    /* Standard sports and achievement cards */
+    .yoga-achievement-card {
+        grid-template-columns: 180px minmax(0, 1fr) 100px;
+        align-items: center;
+        gap: 14px;
+        padding: 14px;
+        min-height: 165px;
+        height: auto;
+    }
+    
+    /* SPECIAL CO-CURRICULAR CARDS - TWO COLUMNS ONLY */
+
+    /* Anta Heli programme */
+    .yoga-achievement-card.quiz-program-card {
+        grid-template-columns: 34% minmax(0, 1fr);
+    }
+
+    /* Story and Poetry competition */
+    .yoga-achievement-card.story-poetry-card {
+        grid-template-columns: 26% minmax(0, 1fr);
+    }
+
+    /* Special card photographs */
+    .yoga-achievement-card.quiz-program-card .yoga-photo,
+    .yoga-achievement-card.story-poetry-card .yoga-photo {
+        width: 100%;
+        height: 145px;
+        margin: 0;
+    }
+
+    /* Remove the unnecessary third-column styling */
+    .yoga-achievement-card.quiz-program-card .yoga-student-info,
+    .yoga-achievement-card.story-poetry-card .yoga-student-info {
+        border-right: none;
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* Keep photographs compact */
+    .yoga-achievement-card .yoga-photo {
+        width: 180px;
+        height: 110px;
+        margin: 0;
+    }
+
+    /* Achievement details */
+    .yoga-achievement-card .yoga-student-info {
+        width: 100%;
+        height: auto;
+        padding: 0 12px;
+        border-left: 2px solid #c4e0fb;
+        border-right: 2px solid #c4e0fb;
+        border-top: none;
+    }
+
+    /* Trophy and position details */
+    .yoga-achievement-card .yoga-achievement-info {
+        width: 100%;
+        padding: 6px 2px;
+        border-top: none;
+    }
+
+    /* Teachers' award card */
+    .yoga-achievement-card.teachers-award-card {
+        grid-template-columns: 180px minmax(0, 1fr) 100px;
+    }
+
+    .teachers-award-card .yoga-photo {
+        width: 180px;
+        height: 110px;
+    }
+
+    /* Special programme cards */
+    .quiz-program-card .yoga-photo,
+    .story-poetry-card .yoga-photo {
+        height: 145px;
+    }
+}
+
+/* Mobile: 1 card per row, stacked photo -> info -> 3rd part (if present) */
+@media (max-width: 576px) {
+    .cocurricular-grid,
+    .achievement-card-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .achievement-card-grid > :last-child:nth-child(odd) {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .yoga-achievement-card,
+    .yoga-achievement-card.quiz-program-card,
+    .yoga-achievement-card.story-poetry-card,
+    .yoga-achievement-card.teachers-award-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding: 14px;
+        height: auto;
+        min-height: 0;
+    }
+
+    .yoga-achievement-card .yoga-photo {
+        width: 100%;
+        height: 200px;
+        margin: 0;
+    }
+
+    .yoga-achievement-card .yoga-student-info {
+        width: 100%;
+        height: auto;
+        padding: 10px 4px 0;
+        border-left: none;
+        border-right: none;
+        border-top: 2px solid #c4e0fb;
+    }
+
+    .yoga-achievement-card .yoga-achievement-info {
+        width: 100%;
+        padding: 10px 6px 2px;
+        border-top: 1px dashed #c4e0fb;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE: ABOUT PAGE
+===================================================== */
+
+@media (max-width: 576px) {
+    /* Reduce the gap between the text and the image column. */
+    .about-content {
+        row-gap: 15px !important;
+        padding-bottom: 20px !important;
+        margin-bottom: 0 !important;
+    }
+
+    /* Remove the final paragraph/list item's bottom margin. */
+    .about-content > div:first-child > :last-child {
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+    }
+
+    .about-image-column {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .about-image-column .feature-image {
+        display: block;
+        width: 100%;
+        height: 226px;
+        object-fit: fill;
+        object-position: center;
+        border: 0;
+        border-radius: 14px;
+        box-shadow: none;
+        background: transparent;
+        margin: 0;
+    }
+
+}
+
+@media (min-width: 992px) {
+    /* Lower the second About page image slightly on desktop. */
+    .about-image-column .feature-image:nth-child(2) {
+        margin-top: 80px;
+    }
+}
