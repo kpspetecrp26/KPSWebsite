@@ -18,7 +18,7 @@ parents, alumni, and visitors.
 -   **Gallery** -- Photos of school activities, events, and visits
 -   **Achievements** -- Academic, sports, and co-curricular achievements
 -   **Alumni** -- Information about former students
--   **Events and Activities** -- Programmes conducted at the school
+-   **Programs** -- Programmes conducted at the school
 
 ## Technologies Used
 
